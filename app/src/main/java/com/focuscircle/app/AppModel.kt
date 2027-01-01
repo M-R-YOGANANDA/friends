@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,7 +18,7 @@ data class FocusState(val running: Boolean = false, val seconds: Int = 0, val ti
 data class AppState(val displayName: String = "", val onboarded: Boolean = false, val circles: List<Circle> = emptyList(), val focus: FocusState = FocusState(), val shareScore: Boolean = true, val shareActivity: Boolean = false)
 
 @HiltViewModel
-class AppViewModel @Inject constructor(private val context: Context) : ViewModel() {
+class AppViewModel @Inject constructor(@ApplicationContext private val context: Context) : ViewModel() {
     private val prefs = context.getSharedPreferences("focuscircle", Context.MODE_PRIVATE)
     private val _state = MutableStateFlow(load())
     val state: StateFlow<AppState> = _state.asStateFlow()
